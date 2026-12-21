@@ -5,7 +5,6 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowFactory
 import com.intellij.ui.components.JBPanelWithEmptyText
-import com.intellij.ui.jcef.JBCefApp
 
 class DocumentationToolWindow : ToolWindowFactory, DumbAware {
 
@@ -13,10 +12,10 @@ class DocumentationToolWindow : ToolWindowFactory, DumbAware {
         const val ID = "detekt doc"
     }
 
-    override fun shouldBeAvailable(project: Project): Boolean = JBCefApp.isSupported()
+    override fun shouldBeAvailable(project: Project): Boolean = isJcefSupported()
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
-        val content = if (JBCefApp.isSupported()) {
+        val content = if (isJcefSupported()) {
             val browser = RulesBrowserService.getInstance()
             toolWindow.contentManager.factory
                 .createContent(browser.getComponent(), null, false)

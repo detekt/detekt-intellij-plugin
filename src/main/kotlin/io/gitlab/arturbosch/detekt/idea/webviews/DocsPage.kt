@@ -11,5 +11,8 @@ enum class DocsPage(val url: String) {
 fun showPage(page: DocsPage, project: Project) {
     ToolWindowManager.getInstance(project)
         .getToolWindow(DocumentationToolWindow.ID)
-        ?.show { RulesBrowserService.getInstance().loadPage(page) }
+        ?.show {
+            // RulesBrowserService creates a JCEF browser, so it must not be instantiated without JCEF.
+            if (isJcefSupported()) RulesBrowserService.getInstance().loadPage(page)
+        }
 }

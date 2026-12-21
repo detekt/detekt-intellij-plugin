@@ -1,0 +1,6 @@
+<!--
+    Intentionally empty. An optional dependency requires a config file.
+    The dependency on the "Web Browser (JCEF)" plugin only exists to make the JCEF classes available on 2026.2+.
+-->
+<idea-plugin>
+</idea-plugin>

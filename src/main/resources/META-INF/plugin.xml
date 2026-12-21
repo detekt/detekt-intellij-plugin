@@ -11,6 +11,11 @@
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
+    <!--
+        Since 2026.2, JCEF is provided by the bundled "Web Browser (JCEF)" plugin and must be declared as a dependency.
+        It is optional because the ID is unknown to IDEs before 2025.3.1, where JCEF is part of the platform itself.
+    -->
+    <depends optional="true" config-file="detekt-jcef.xml">com.intellij.modules.jcef</depends>
 
     <idea-version since-build="223.7571.182"/>
 
