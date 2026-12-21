@@ -111,7 +111,10 @@ class ConfiguredService(private val project: Project) {
     private fun baseline(): Path? = absoluteBaselinePath(project, settings)
 
     fun execute(file: PsiFile, autoCorrect: Boolean): List<Finding> {
+        // detekt needs a regular file on disk. Files that only exist in memory, such as AI Assistant snippets
+        // or debugger code fragments, have no such path and cannot be analyzed.
         val pathToAnalyze = file.virtualFile
+            ?.takeIf { it.isInLocalFileSystem }
             ?.canonicalPath
             ?: return emptyList()
         val content = runCatching { runReadAction { file.text } }
