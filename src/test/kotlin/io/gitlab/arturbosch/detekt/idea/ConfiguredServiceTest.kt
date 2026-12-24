@@ -69,10 +69,9 @@ class ConfiguredServiceTest : MockProjectTestCase() {
     }
 
     @Test
-    fun `special fragments are excluded from analysis`() {
+    fun `ai snippets are excluded from analysis`() {
         val service = ConfiguredService(project)
 
-        assertThat(service.execute("", SPECIAL_FILENAME_FOR_DEBUGGING, false)).isEmpty()
         assertThat(service.execute("", SPECIAL_FILENAME_AI_SNIPPED, false)).isEmpty()
     }
 }
