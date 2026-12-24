@@ -1,5 +1,16 @@
+import org.gradle.api.artifacts.transform.CacheableTransform
+import org.gradle.api.artifacts.transform.InputArtifact
+import org.gradle.api.artifacts.transform.TransformAction
+import org.gradle.api.artifacts.transform.TransformOutputs
+import org.gradle.api.artifacts.transform.TransformParameters
+import org.gradle.api.file.FileSystemLocation
+import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -11,6 +22,36 @@ plugins {
 project.group = "io.gitlab.arturbosch.detekt"
 project.version = libs.versions.detektIJ.get()
 
+val artifactType = Attribute.of("artifactType", String::class.java)
+
+@CacheableTransform
+abstract class DeduplicateJarEntries : TransformAction<TransformParameters.None> {
+    @get:InputArtifact
+    @get:Classpath
+    abstract val inputArtifact: Provider<FileSystemLocation>
+
+    override fun transform(outputs: TransformOutputs) {
+        val input = inputArtifact.get().asFile
+        val output = outputs.file(input.name)
+        val seenEntries = mutableSetOf<String>()
+
+        ZipInputStream(input.inputStream().buffered()).use { zipInput ->
+            ZipOutputStream(output.outputStream().buffered()).use { zipOutput ->
+                while (true) {
+                    val entry = zipInput.nextEntry ?: break
+                    if (!seenEntries.add(entry.name)) continue
+
+                    zipOutput.putNextEntry(ZipEntry(entry.name).apply { time = entry.time })
+                    if (!entry.isDirectory) {
+                        zipInput.copyTo(zipOutput)
+                    }
+                    zipOutput.closeEntry()
+                }
+            }
+        }
+    }
+}
+
 repositories {
     mavenCentral()
     intellijPlatform {
@@ -19,6 +60,11 @@ repositories {
 }
 
 dependencies {
+    registerTransform(DeduplicateJarEntries::class) {
+        from.attribute(artifactType, "jar")
+        to.attribute(artifactType, "deduplicated-jar")
+    }
+
     constraints {
         runtimeOnly(libs.slf4j.api) {
             because("transitive ktlint logging dependency (2.0.3) does not use the module classloader in ServiceLoader")
@@ -30,7 +76,14 @@ dependencies {
 
     runtimeOnly(libs.detekt.core)
     runtimeOnly(libs.detekt.rules)
-    runtimeOnly(libs.detekt.formatting)
+    // detekt-formatting 1.23.8 duplicates META-INF/LICENSE.txt and META-INF/versions/9/module-info.class entries,
+    // which JetBrains Marketplace rejects.
+    runtimeOnly(libs.detekt.formatting) {
+        attributes {
+            attribute(artifactType, "deduplicated-jar")
+        }
+        because("detekt-formatting 1.23.8 contains duplicate ZIP entries rejected by JetBrains Marketplace")
+    }
 
     testImplementation(libs.detekt.testUtils)
     testImplementation(libs.assertj.core)
