@@ -5,6 +5,7 @@
 - Based on detekt 1.23.8
 - Fix `NoClassDefFoundError` for `JBCefApp` on IntelliJ 2026.2+ - [#553](https://github.com/detekt/detekt-intellij-plugin/pull/553), [#551](https://github.com/detekt/detekt-intellij-plugin/issues/551)
 - Skip detekt analysis for files that only exist in memory - [#554](https://github.com/detekt/detekt-intellij-plugin/pull/554), [#547](https://github.com/detekt/detekt-intellij-plugin/issues/547), [#528](https://github.com/detekt/detekt-intellij-plugin/issues/528)
+- Fix `ProblemsViewPanelProvider` `NoClassDefFoundError` on IntelliJ 2026.3+
 
 #### 2.4.3
 

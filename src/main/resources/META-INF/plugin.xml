@@ -16,6 +16,11 @@
         It is optional because the ID is unknown to IDEs before 2025.3.1, where JCEF is part of the platform itself.
     -->
     <depends optional="true" config-file="detekt-jcef.xml">com.intellij.modules.jcef</depends>
+    <!--
+        Since 2026.3, the Problems View API is provided by the bundled "Problems View" plugin.
+        It is optional because earlier IDEs ship the API in the platform itself.
+    -->
+    <depends optional="true" config-file="detekt-problems-view.xml">com.intellij.problemsView</depends>
 
     <idea-version since-build="223.7571.182"/>
 
@@ -92,6 +97,7 @@
                 <li>Based on detekt 1.23.8</li>
                 <li>Fix NoClassDefFoundError for JBCefApp on IntelliJ 2026.2+ - [#553](https://github.com/detekt/detekt-intellij-plugin/pull/553), [#551](https://github.com/detekt/detekt-intellij-plugin/issues/551)</li>
                 <li>Skip detekt analysis for files that only exist in memory - [#554](https://github.com/detekt/detekt-intellij-plugin/pull/554), [#547](https://github.com/detekt/detekt-intellij-plugin/issues/547), [#528](https://github.com/detekt/detekt-intellij-plugin/issues/528)</li>
+                <li>Fix ProblemsViewPanelProvider NoClassDefFoundError on IntelliJ 2026.3+</li>
             </ul>
         </li>
         <li>2.4.3
