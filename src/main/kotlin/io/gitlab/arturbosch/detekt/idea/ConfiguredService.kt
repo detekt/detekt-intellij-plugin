@@ -139,10 +139,6 @@ class ConfiguredService(private val project: Project) {
 
     @OptIn(UnstableApi::class)
     fun execute(fileContent: String, filename: String, autoCorrect: Boolean): List<Finding> {
-        if (filename in SPECIAL_FILES_TO_IGNORE) {
-            return emptyList()
-        }
-
         val spec: ProcessingSpec = settings(filename, autoCorrect)
         val detekt = DetektProvider.load(PluginUtils::class.java.classLoader).get(spec)
         val result = if (autoCorrect) {

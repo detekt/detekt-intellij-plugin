@@ -67,11 +67,4 @@ class ConfiguredServiceTest : MockProjectTestCase() {
             )
         ).isNotEmpty
     }
-
-    @Test
-    fun `ai snippets are excluded from analysis`() {
-        val service = ConfiguredService(project)
-
-        assertThat(service.execute("", SPECIAL_FILENAME_AI_SNIPPED, false)).isEmpty()
-    }
 }
