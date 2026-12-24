@@ -17,7 +17,7 @@
     -->
     <depends optional="true" config-file="detekt-jcef.xml">com.intellij.modules.jcef</depends>
 
-    <idea-version since-build="223.7571.182"/>
+    <idea-version since-build="253.28294.334"/>
 
     <extensions defaultExtensionNs="com.intellij">
         <!-- Turn off error reporting for now due to https://github.com/detekt/detekt-intellij-plugin/issues/271 -->
@@ -40,12 +40,9 @@
                     icon="DetektIcons.DocsToolWindow"/>
 
         <iconMapper mappingFile="DetektIconMappings.json"/>
-    </extensions>
 
-    <applicationListeners>
-        <listener class="io.gitlab.arturbosch.detekt.idea.DetektProjectManagerListener"
-                  topic="com.intellij.openapi.project.ProjectManagerListener"/>
-    </applicationListeners>
+        <postStartupActivity implementation="io.gitlab.arturbosch.detekt.idea.DetektStartupActivity"/>
+    </extensions>
 
     <actions>
         <action id="io.gitlab.arturbosch.detekt.idea.action.AutoCorrect"

@@ -44,6 +44,6 @@ class AddToBaselineAction(private val finding: Finding) : IntentionAction, LowPr
             baseline.currentIssues,
         )
         provider.write(baselinePath, newBaseline)
-        DaemonCodeAnalyzer.getInstance(project).restart()
+        DaemonCodeAnalyzer.getInstance(project).restart(file, "detekt baseline updated")
     }
 }

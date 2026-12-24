@@ -6,6 +6,8 @@ import com.intellij.openapi.observable.util.bindEnabled
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogPanel
 import com.intellij.openapi.vfs.LocalFileSystem
+import com.intellij.ui.dsl.builder.AlignX
+import com.intellij.ui.dsl.builder.AlignY
 import com.intellij.ui.dsl.builder.BottomGap
 import com.intellij.ui.dsl.builder.Cell
 import com.intellij.ui.dsl.builder.MutableProperty
@@ -14,8 +16,6 @@ import com.intellij.ui.dsl.builder.RowLayout
 import com.intellij.ui.dsl.builder.bindSelected
 import com.intellij.ui.dsl.builder.bindText
 import com.intellij.ui.dsl.builder.panel
-import com.intellij.ui.dsl.gridLayout.HorizontalAlign
-import com.intellij.ui.dsl.gridLayout.VerticalAlign
 import com.intellij.ui.layout.selected
 import io.gitlab.arturbosch.detekt.idea.DetektBundle
 import io.gitlab.arturbosch.detekt.idea.config.DetektPluginSettings
@@ -47,7 +47,7 @@ internal class DetektConfigUi(
 
         // Passing the "selected" state down shouldn't be necessary, but it looks like
         // the DSL doesn't pass down the enabled state to custom components (at least
-        // as of today's lowest supported IDE version, 221.6008.13)
+        // as of today's lowest supported IDE version, 253.28294.334)
         filesGroup(detektEnabledCheckbox.selectedProperty)
             .enabledIf(detektEnabledCheckbox.selected)
     }
@@ -111,7 +111,7 @@ internal class DetektConfigUi(
     private fun Panel.configurationFilesRow(isEnabled: ObservableProperty<Boolean>) {
         row {
             val label = label(DetektBundle.message("detekt.configuration.configurationFiles.title"))
-                .verticalAlign(VerticalAlign.TOP)
+                .align(AlignY.TOP)
                 .component
 
             val listModel = FilesListPanel.ListModel()
@@ -126,7 +126,7 @@ internal class DetektConfigUi(
                 .bindEnabled(isEnabled)
 
             cell(filesListPanel)
-                .horizontalAlign(HorizontalAlign.FILL)
+                .align(AlignX.FILL)
                 .resizableColumn()
                 .bindItems(settings::configurationFilePaths, listModel)
 
@@ -141,9 +141,9 @@ internal class DetektConfigUi(
     private fun Panel.baselineFileRow() {
         row(DetektBundle.message("detekt.configuration.baselineFile.title")) {
             textFieldWithBrowseButton(
-                DetektBundle.message("detekt.configuration.baselineFile.dialog.title"),
-                project,
                 FileChooserDescriptorUtil.createSingleXmlChooserDescriptor()
+                    .withTitle(DetektBundle.message("detekt.configuration.baselineFile.dialog.title")),
+                project,
             )
                 .bindText(
                     getter = { LocalFileSystem.getInstance().extractPresentableUrl(settings.baselinePath) },
@@ -155,7 +155,7 @@ internal class DetektConfigUi(
                         }
                     }
                 )
-                .horizontalAlign(HorizontalAlign.FILL)
+                .align(AlignX.FILL)
                 .resizableColumn()
                 .validationOnInput { validateAsFilePath(it.text, isWarning = true) }
                 .validationOnApply { validateAsFilePath(it.text) }
@@ -169,7 +169,7 @@ internal class DetektConfigUi(
     private fun Panel.pluginJarsRow(isEnabled: ObservableProperty<Boolean>) {
         row {
             val label = label(DetektBundle.message("detekt.configuration.pluginJarFiles.title"))
-                .verticalAlign(VerticalAlign.TOP)
+                .align(AlignY.TOP)
                 .component
 
             val listModel = FilesListPanel.ListModel(settings.pluginJarPaths.toVirtualFilesList())
@@ -184,7 +184,7 @@ internal class DetektConfigUi(
                 .bindEnabled(isEnabled)
 
             cell(filesListPanel)
-                .horizontalAlign(HorizontalAlign.FILL)
+                .align(AlignX.FILL)
                 .resizableColumn()
                 .bindItems(settings::pluginJarPaths, listModel)
 
