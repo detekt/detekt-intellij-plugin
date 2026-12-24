@@ -22,6 +22,6 @@ class DetektConfig(private val project: Project) : BoundSearchableConfigurable(
 
     override fun apply() {
         super.apply()
-        DaemonCodeAnalyzer.getInstance(project).restart()
+        DaemonCodeAnalyzer.getInstance(project).restart("detekt configuration changed")
     }
 }

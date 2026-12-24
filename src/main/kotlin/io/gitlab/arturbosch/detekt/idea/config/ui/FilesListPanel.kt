@@ -18,8 +18,8 @@ import javax.swing.ListSelectionModel
 internal class FilesListPanel(
     private val listModel: ListModel,
     private val project: Project,
-    @DialogTitle private val fileChooserTitle: String,
-    @Label private val fileChooserDescription: String,
+    @param:DialogTitle private val fileChooserTitle: String,
+    @param:Label private val fileChooserDescription: String,
     private val descriptorProvider: () -> FileChooserDescriptor
 ) {
 

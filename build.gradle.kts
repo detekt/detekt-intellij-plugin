@@ -40,10 +40,10 @@ dependencies {
     testRuntimeOnly(libs.junit4)
 
     intellijPlatform {
-        intellijIdeaCommunity("2022.3")
+        intellijIdea("2025.3")
 
         bundledPlugin("com.intellij.java")
-        bundledPlugin("org.intellij.intelliLang")
+        bundledModule("org.intellij.intelliLang")
         bundledPlugin("org.jetbrains.kotlin")
 
         testFramework(TestFrameworkType.Platform)
@@ -53,7 +53,7 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }
 
 tasks.withType<Test>().configureEach {
@@ -76,6 +76,8 @@ tasks.publishPlugin {
 }
 
 intellijPlatform {
+    buildSearchableOptions.set(false)
+
     pluginConfiguration {
         name.set("Detekt IntelliJ Plugin")
 

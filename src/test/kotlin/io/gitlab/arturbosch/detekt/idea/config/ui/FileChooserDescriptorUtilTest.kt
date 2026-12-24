@@ -26,7 +26,7 @@ private class DescriptorAssert(actual: FileChooserDescriptor) :
     }
 
     fun isFileSelectable(name: String): DescriptorAssert {
-        if (!actual.isFileSelectable(MockVirtualFile.file(name))) {
+        if (!actual.isSelectable(MockVirtualFile.file(name))) {
             failWithMessage("Expected file <$name> to be selectable.")
         }
         return this
