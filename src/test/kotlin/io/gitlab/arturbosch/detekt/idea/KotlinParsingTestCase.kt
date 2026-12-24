@@ -49,10 +49,6 @@ open class KotlinParsingTestCase : MockProjectTestCase() {
         return virtualFile.toKotlinPsiFile()
     }
 
-    /**
-     * Creates a Kotlin [PsiFile] that only exists in memory, like the snippet editors of the AI Assistant
-     * or the debugger's code fragments.
-     */
     fun inMemoryFile(name: String, content: String): PsiFile = MockVirtualFile(name, content).toKotlinPsiFile()
 
     private fun MockVirtualFile.toKotlinPsiFile(): PsiFile =
