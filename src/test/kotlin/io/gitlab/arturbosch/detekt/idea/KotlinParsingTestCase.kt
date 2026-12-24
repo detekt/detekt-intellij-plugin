@@ -42,9 +42,17 @@ open class KotlinParsingTestCase : MockProjectTestCase() {
         val virtualFile = object : MockVirtualFile(testFile.toString(), testFile.readText()) {
             // get rid of "MOCK_ROOT:/" prefix, it is not a valid windows path
             override fun getPath(): String = testFile.toString()
+
+            // the mock stands in for a real file on disk
+            override fun isInLocalFileSystem(): Boolean = true
         }
-        return MockPsiFile(virtualFile, PsiManager.getInstance(project)).apply {
+        return virtualFile.toKotlinPsiFile()
+    }
+
+    fun inMemoryFile(name: String, content: String): PsiFile = MockVirtualFile(name, content).toKotlinPsiFile()
+
+    private fun MockVirtualFile.toKotlinPsiFile(): PsiFile =
+        MockPsiFile(this, PsiManager.getInstance(project)).apply {
             putUserData(TEST_KOTLIN_LANGUAGE_ID_KEY, KotlinLanguage.INSTANCE.id)
         }
-    }
 }
