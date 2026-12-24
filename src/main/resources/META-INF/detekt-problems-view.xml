@@ -1,0 +1,6 @@
+<!--
+    Intentionally empty. An optional dependency requires a config file.
+    The dependency on the "Problems View" plugin only exists to make the Problems View API available on 2026.3+.
+-->
+<idea-plugin>
+</idea-plugin>
